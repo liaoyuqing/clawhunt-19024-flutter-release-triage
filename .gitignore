@@ -1,0 +1,26 @@
+# Flutter / Dart
+app/.dart_tool/
+app/.flutter-plugins
+app/.flutter-plugins-dependencies
+app/.packages
+app/build/
+app/.packages
+app/android/.gradle/
+app/android/local.properties
+app/android/app/debug/
+app/android/app/profile/
+app/android/app/release/
+app/android/.idea/
+app/android/*.iml
+# Generated signing material (never commit)
+app/android/keystore/
+app/android/keystore.properties
+app/android/key.properties
+# Build and test output
+*.log
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+# Verifier scratch output
+verifier/_out/

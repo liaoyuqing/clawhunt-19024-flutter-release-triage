@@ -1,0 +1,15 @@
+schema = "shopper-release-triage/v1"
+
+[task]
+id = "shopper-release-triage"
+title = "Flutter mobile release triage: signing, flavors, network policy, R8, ABI and app links"
+stack = "Flutter 3.24.5 / Android SDK 34 / Gradle 8.3 / Kotlin 1.8.22"
+difficulty = "expert"
+category = "devops"
+source_baseline = "https://github.com/flutter/samples/tree/66ab725924cbcbcb6af3d8902dbc8da75a08df86/provider_shopper"
+license = "BSD-3-Clause (upstream) + MIT (task additions)"
+verifier = "verifier/verify.py"
+reference_solution = "solution/solve.sh"
+alternate_solution = "solution/alt_b.sh"
+score_total = 20
+time_limit_minutes = 120

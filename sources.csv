@@ -1,0 +1,14 @@
+component,origin,version_or_commit,license,use
+provider_shopper,https://github.com/flutter/samples,66ab725924cbcbcb6af3d8902dbc8da75a08df86,BSD-3-Clause,baseline Flutter app and widget tests
+Flutter SDK,https://github.com/flutter/flutter,3.24.5,BSD-3-Clause,build toolchain
+Dart SDK,https://github.com/dart-lang/sdk,3.5.4,BSD-3-Clause,language runtime
+Android SDK,https://developer.android.com/studio,platform-34; build-tools 34.0.0,Apache-2.0; Android SDK terms,compile sign inspect APKs
+Gradle,https://gradle.org,8.3,Apache-2.0,build orchestration
+Android Gradle Plugin,https://developer.android.com/build,8.1.0,Apache-2.0,Android build
+Kotlin,https://kotlinlang.org,1.8.22,Apache-2.0,Android host language
+Gson,https://github.com/google/gson,2.10.1,Apache-2.0,session JSON in Kotlin host
+provider,https://pub.dev/packages/provider,6.1.6,MIT,Dart state management
+go_router,https://pub.dev/packages/go_router,14.8.1,BSD-3-Clause,Dart routing and deep links
+flutter_lints,https://pub.dev/packages/flutter_lints,4.0.0,BSD-3-Clause,static analysis
+Corben Bold,https://fonts.google.com/specimen/Corben,upstream sample asset,SIL OFL 1.1,login heading font
+task-authored changes,this repository,n/a,MIT,Gradle config CI Kotlin bridge Dart code tests verifier docs

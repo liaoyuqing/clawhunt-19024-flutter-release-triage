@@ -1,0 +1,168 @@
+{
+  "score": 20,
+  "total": 20,
+  "build_release_exit": 0,
+  "build_debug_exit": 0,
+  "checks": [
+    {
+      "id": 1,
+      "ac": "AC1/AC2",
+      "area": "build",
+      "title": "staging release APK builds",
+      "passed": true,
+      "detail": "app-staging-release.apk exists=True, release build exit=0"
+    },
+    {
+      "id": 2,
+      "ac": "AC1/AC2",
+      "area": "build",
+      "title": "prod release APK builds",
+      "passed": true,
+      "detail": "app-prod-release.apk exists=True, release build exit=0"
+    },
+    {
+      "id": 3,
+      "ac": "AC3",
+      "area": "signing",
+      "title": "staging release is signed with a non-debug key (v2/v3)",
+      "passed": true,
+      "detail": "verified=True, DN=CN=Shopper Release Test, OU=CI, O=Example, L=Test, ST=Test, C=ZZ, schemes={'v1': True, 'v2': True, 'v3': False, 'v3.1': False}"
+    },
+    {
+      "id": 4,
+      "ac": "AC3",
+      "area": "signing",
+      "title": "prod release uses the same non-debug release key (v2/v3)",
+      "passed": true,
+      "detail": "DN=CN=Shopper Release Test, OU=CI, O=Example, L=Test, ST=Test, C=ZZ, schemes={'v1': True, 'v2': True, 'v3': False, 'v3.1': False}, same digest as staging=True"
+    },
+    {
+      "id": 5,
+      "ac": "AC3",
+      "area": "manifest",
+      "title": "applicationId matches the flavor contract",
+      "passed": true,
+      "detail": "staging=dev.flutter.provider_shopper.staging, prod=dev.flutter.provider_shopper"
+    },
+    {
+      "id": 6,
+      "ac": "AC3",
+      "area": "manifest",
+      "title": "launcher label is overridden per flavor",
+      "passed": true,
+      "detail": "staging label='Shopper Staging', prod label='Shopper'"
+    },
+    {
+      "id": 7,
+      "ac": "AC3",
+      "area": "network",
+      "title": "release APKs declare INTERNET permission",
+      "passed": true,
+      "detail": "staging permissions=['android.permission.INTERNET', 'dev.flutter.provider_shopper.staging.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'], prod has INTERNET=True"
+    },
+    {
+      "id": 8,
+      "ac": "AC3",
+      "area": "manifest",
+      "title": "exported MAIN/LAUNCHER activity present in both releases",
+      "passed": true,
+      "detail": "staging: exported=True, MAIN/LAUNCHER=True; prod: exported=True, MAIN/LAUNCHER=True"
+    },
+    {
+      "id": 9,
+      "ac": "AC3",
+      "area": "network",
+      "title": "release network policy forbids cleartext",
+      "passed": true,
+      "detail": "staging: base=False, domain-cleartext=False([]), usesCleartextTraffic=False; prod: base=False, domain-cleartext=False([]), usesCleartextTraffic=False"
+    },
+    {
+      "id": 10,
+      "ac": "AC3",
+      "area": "network",
+      "title": "debug permits cleartext only for 10.0.2.2 and localhost",
+      "passed": true,
+      "detail": "base=False, domain-cleartext domains=['10.0.2.2', 'localhost'], usesCleartextTraffic=False"
+    },
+    {
+      "id": 11,
+      "ac": "AC3",
+      "area": "abi",
+      "title": "release APKs contain armeabi-v7a, arm64-v8a and x86_64 native libs",
+      "passed": true,
+      "detail": "staging missing=[]; prod missing=[]"
+    },
+    {
+      "id": 12,
+      "ac": "AC3",
+      "area": "abi",
+      "title": "debug APK can install on an x86_64 emulator",
+      "passed": true,
+      "detail": "has x86_64 libflutter=True, has kernel_blob=True, debug build exit=0"
+    },
+    {
+      "id": 13,
+      "ac": "AC3",
+      "area": "config",
+      "title": "staging APK bakes the staging API URL (not prod)",
+      "passed": true,
+      "detail": "3 libapp.so contain https://staging-api.shopper.example only"
+    },
+    {
+      "id": 14,
+      "ac": "AC3",
+      "area": "config",
+      "title": "prod APK bakes the production API URL (not staging)",
+      "passed": true,
+      "detail": "3 libapp.so contain https://api.shopper.example only"
+    },
+    {
+      "id": 15,
+      "ac": "AC3",
+      "area": "app-link",
+      "title": "prod manifest handles https://shopper.example/orders/<id>",
+      "passed": true,
+      "detail": "https://shopper.example/orders filter with DEFAULT+BROWSABLE+autoVerify"
+    },
+    {
+      "id": 16,
+      "ac": "AC3",
+      "area": "app-link",
+      "title": "staging manifest keeps the app-link filter",
+      "passed": true,
+      "detail": "https://shopper.example/orders filter with DEFAULT+BROWSABLE+autoVerify"
+    },
+    {
+      "id": 17,
+      "ac": "AC3/AC4",
+      "area": "regression",
+      "title": "business tests are unmodified and all 24+ pass",
+      "passed": true,
+      "detail": "exit=0, passed=24, tampered/missing test files=none"
+    },
+    {
+      "id": 18,
+      "ac": "AC3",
+      "area": "regression",
+      "title": "flutter analyze reports no issues",
+      "passed": true,
+      "detail": "exit=0, last line: No issues found! (ran in 36.1s)"
+    },
+    {
+      "id": 19,
+      "ac": "AC3/AC4",
+      "area": "r8",
+      "title": "R8-processed Gson session keeps driverId/shift/vehicle",
+      "passed": true,
+      "detail": "R8-processed session round-trip keeps driverId/shift/vehicle"
+    },
+    {
+      "id": 20,
+      "ac": "AC4",
+      "area": "r8",
+      "title": "release build really runs R8 (mapping shows obfuscation)",
+      "passed": true,
+      "detail": "stagingRelease: renamed=1146, identity=113; prodRelease: renamed=1146, identity=113"
+    }
+  ]
+}

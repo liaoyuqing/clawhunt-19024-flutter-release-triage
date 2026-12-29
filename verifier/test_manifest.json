@@ -1,0 +1,11 @@
+{
+  "app/test/app_config_test.dart": "2248bd8412b95e5fafa9385a964c25ee487957beeebfa2cbb1dc607ab15dd5fd",
+  "app/test/cart_widget_test.dart": "ff54669f40a83e44a317cb94a403af25aee26482594f6af8f98c587c494d05ab",
+  "app/test/catalog_widget_test.dart": "c2ccf251551016516582fe1c147996c02b73cd629f9f5787a5fbb2133e8d3f81",
+  "app/test/login_widget_test.dart": "d3f15ee233d21df2adb1c0920b2cc05c92f36502baedda5ca4fdd3b8e5d5421a",
+  "app/test/models_test.dart": "f230c8f31645aa5ab90a6dfd023526103ac407d319339878a35f9202028fe62d",
+  "app/test/order_repository_test.dart": "27539cd55b9287372d2039f2f3eff3c9c6e953dcb6f97efd62a66e1f669111d0",
+  "app/test/order_screen_test.dart": "ab1a15e25823a298001d618d3bd647d6e78a5d2bb4e06a8866cd2875e6c1264c",
+  "app/test/order_test.dart": "bfb1402edd61e34042a8a04fce541a25554bc487a58f3c042cb8f4c3ae5b144b",
+  "app/test/widget_test.dart": "c0430863ae4f6ae491cd4dc3c4c6652436a16ea287735eb2cb1fa84b84fb4160"
+}

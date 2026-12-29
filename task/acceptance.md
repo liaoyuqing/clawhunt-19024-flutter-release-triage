@@ -1,0 +1,9 @@
+# Acceptance criteria mapping
+
+| AC (order) | How this task satisfies it | Where |
+| --- | --- | --- |
+| 1. Complete Flutter deployment-troubleshooting task: statement, initial workspace, reference solution, verifier | Chinese task statement with exact environment contracts; real Flutter app workspace with injected build defects; reference fix A (and independent fix B); 20-check verifier | `task/instruction.md`, `app/`, `solution/`, `verifier/` |
+| 2. Environment starts independently and reproduces stably | Pinned Flutter 3.24.5/Dart 3.5.4/JDK 17/Android SDK 34/Gradle 8.3/AGP 8.1.0/Kotlin 1.8.22; `ci/env.sh`, `ci/keystore.sh`, `ci/build.sh`; pub lock; no external server; verifier rebuilds from source. Two consecutive verify runs recorded in `evidence/` | `ci/`, `app/pubspec.lock`, `evidence/` |
+| 3. Verifier independently designed/reviewed, covers functionality and regression, correctness, performance/interaction when applicable | 20 checks across signing, manifest, resources, network policy, ABI, compiled URLs, deep links, R8 behavior and Dart test/analyze regression. Performance is not graded because the task is a build/release configuration task and no device runtime is claimed; this is recorded as a deviation | `verifier/verify.py`, `evidence/` |
+| 4. Incomplete or evasive solutions fail; different correct implementations pass | Mutants M1–M6 (partial fixes, minify disabled, global cleartext, test tampering, debug-signed) all score < 20; reference A and independently written B both score 20/20 | `mutants/`, `solution/`, `evidence/scores.md` |
+| 5. Source and authorization notes | Upstream flutter/samples provider_shopper pinned at 66ab725, BSD-3-Clause LICENSE retained, Corben OFL retained, dependency table, MIT for task-authored files, no real data or credentials | `SOURCES.md`, `sources.csv`, `LICENSE`, `LICENSE-TASK.md` |

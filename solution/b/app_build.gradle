@@ -1,0 +1,86 @@
+plugins {
+    id "com.android.application"
+    id "kotlin-android"
+    // The Flutter Gradle Plugin must be applied after the Android and Kotlin plugins.
+    id "dev.flutter.flutter-gradle-plugin"
+}
+
+def signingEnv = System.getenv()
+
+def keystoreProperties = new Properties()
+def keystorePropertiesFile = rootProject.file("keystore.properties")
+if (keystorePropertiesFile.exists()) {
+    keystorePropertiesFile.withInputStream { stream ->
+        keystoreProperties.load(stream)
+    }
+}
+
+android {
+    namespace = "dev.flutter.provider_shopper"
+    compileSdk = flutter.compileSdkVersion
+    ndkVersion = flutter.ndkVersion
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_1_8
+        targetCompatibility = JavaVersion.VERSION_1_8
+    }
+
+    kotlinOptions {
+        jvmTarget = JavaVersion.VERSION_1_8
+    }
+
+    defaultConfig {
+        applicationId = "dev.flutter.provider_shopper"
+        minSdk = flutter.minSdkVersion
+        targetSdk = flutter.targetSdkVersion
+        versionCode = flutter.versionCode
+        versionName = flutter.versionName
+        manifestPlaceholders += [appLabel: "Shopper", networkConfig: "@xml/network_security_config"]
+    }
+
+    flavorDimensions = ["env"]
+    productFlavors {
+        staging {
+            dimension = "env"
+            applicationIdSuffix = ".staging"
+            versionNameSuffix = "-staging"
+            manifestPlaceholders += [appLabel: "Shopper Staging"]
+        }
+        prod {
+            dimension = "env"
+            manifestPlaceholders += [appLabel: "Shopper"]
+        }
+    }
+
+    signingConfigs {
+        release {
+            // Alternative: signing material arrives through the CI environment.
+            if (signingEnv["SHOPPER_KEYSTORE"]) {
+                storeFile = file(signingEnv["SHOPPER_KEYSTORE"])
+                storePassword = signingEnv["SHOPPER_STORE_PASSWORD"]
+                keyAlias = signingEnv["SHOPPER_KEY_ALIAS"]
+                keyPassword = signingEnv["SHOPPER_KEY_PASSWORD"]
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            manifestPlaceholders += [networkConfig: "@xml/network_security_config_debug"]
+        }
+        release {
+            signingConfig = signingConfigs.release
+            minifyEnabled = true
+            shrinkResources = true
+            proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
+        }
+    }
+}
+
+flutter {
+    source = "../.."
+}
+
+dependencies {
+    implementation "com.google.code.gson:gson:2.10.1"
+}

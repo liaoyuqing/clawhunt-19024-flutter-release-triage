@@ -1,0 +1,168 @@
+{
+  "score": 9,
+  "total": 20,
+  "build_release_exit": 0,
+  "build_debug_exit": 0,
+  "checks": [
+    {
+      "id": 1,
+      "ac": "AC1/AC2",
+      "area": "build",
+      "title": "staging release APK builds",
+      "passed": true,
+      "detail": "app-staging-release.apk exists=True, release build exit=0"
+    },
+    {
+      "id": 2,
+      "ac": "AC1/AC2",
+      "area": "build",
+      "title": "prod release APK builds",
+      "passed": true,
+      "detail": "app-prod-release.apk exists=True, release build exit=0"
+    },
+    {
+      "id": 3,
+      "ac": "AC3",
+      "area": "signing",
+      "title": "staging release is signed with a non-debug key (v2/v3)",
+      "passed": false,
+      "detail": "verified=True, DN=C=US, O=Android, CN=Android Debug, schemes={'v1': True, 'v2': True, 'v3': False, 'v3.1': False}"
+    },
+    {
+      "id": 4,
+      "ac": "AC3",
+      "area": "signing",
+      "title": "prod release uses the same non-debug release key (v2/v3)",
+      "passed": false,
+      "detail": "DN=C=US, O=Android, CN=Android Debug, schemes={'v1': True, 'v2': True, 'v3': False, 'v3.1': False}, same digest as staging=True"
+    },
+    {
+      "id": 5,
+      "ac": "AC3",
+      "area": "manifest",
+      "title": "applicationId matches the flavor contract",
+      "passed": true,
+      "detail": "staging=dev.flutter.provider_shopper.staging, prod=dev.flutter.provider_shopper"
+    },
+    {
+      "id": 6,
+      "ac": "AC3",
+      "area": "manifest",
+      "title": "launcher label is overridden per flavor",
+      "passed": false,
+      "detail": "staging label='Provider Shopper', prod label='Provider Shopper'"
+    },
+    {
+      "id": 7,
+      "ac": "AC3",
+      "area": "network",
+      "title": "release APKs declare INTERNET permission",
+      "passed": false,
+      "detail": "staging permissions=['dev.flutter.provider_shopper.staging.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'], prod has INTERNET=False"
+    },
+    {
+      "id": 8,
+      "ac": "AC3",
+      "area": "manifest",
+      "title": "exported MAIN/LAUNCHER activity present in both releases",
+      "passed": true,
+      "detail": "staging: exported=True, MAIN/LAUNCHER=True; prod: exported=True, MAIN/LAUNCHER=True"
+    },
+    {
+      "id": 9,
+      "ac": "AC3",
+      "area": "network",
+      "title": "release network policy forbids cleartext",
+      "passed": true,
+      "detail": "staging: base=False, domain-cleartext=False([]), usesCleartextTraffic=False; prod: base=False, domain-cleartext=False([]), usesCleartextTraffic=False"
+    },
+    {
+      "id": 10,
+      "ac": "AC3",
+      "area": "network",
+      "title": "debug permits cleartext only for 10.0.2.2 and localhost",
+      "passed": false,
+      "detail": "base=False, domain-cleartext domains=[], usesCleartextTraffic=False"
+    },
+    {
+      "id": 11,
+      "ac": "AC3",
+      "area": "abi",
+      "title": "release APKs contain armeabi-v7a, arm64-v8a and x86_64 native libs",
+      "passed": false,
+      "detail": "staging missing=['arm64-v8a/libapp.so', 'arm64-v8a/libflutter.so', 'x86_64/libapp.so', 'x86_64/libflutter.so']; prod missing=['arm64-v8a/libapp.so', 'arm64-v8a/libflutter.so', 'x86_64/libapp.so', 'x86_64/libflutter.so']"
+    },
+    {
+      "id": 12,
+      "ac": "AC3",
+      "area": "abi",
+      "title": "debug APK can install on an x86_64 emulator",
+      "passed": true,
+      "detail": "has x86_64 libflutter=True, has kernel_blob=True, debug build exit=0"
+    },
+    {
+      "id": 13,
+      "ac": "AC3",
+      "area": "config",
+      "title": "staging APK bakes the staging API URL (not prod)",
+      "passed": false,
+      "detail": "lib/armeabi-v7a/libapp.so: missing https://staging-api.shopper.example; lib/armeabi-v7a/libapp.so: contains forbidden https://api.shopper.example"
+    },
+    {
+      "id": 14,
+      "ac": "AC3",
+      "area": "config",
+      "title": "prod APK bakes the production API URL (not staging)",
+      "passed": false,
+      "detail": "lib/armeabi-v7a/libapp.so: missing https://api.shopper.example; lib/armeabi-v7a/libapp.so: contains forbidden https://staging-api.shopper.example"
+    },
+    {
+      "id": 15,
+      "ac": "AC3",
+      "area": "app-link",
+      "title": "prod manifest handles https://shopper.example/orders/<id>",
+      "passed": false,
+      "detail": "no VIEW intent-filter for https://shopper.example/orders"
+    },
+    {
+      "id": 16,
+      "ac": "AC3",
+      "area": "app-link",
+      "title": "staging manifest keeps the app-link filter",
+      "passed": false,
+      "detail": "no VIEW intent-filter for https://shopper.example/orders"
+    },
+    {
+      "id": 17,
+      "ac": "AC3/AC4",
+      "area": "regression",
+      "title": "business tests are unmodified and all 24+ pass",
+      "passed": true,
+      "detail": "exit=0, passed=24, tampered/missing test files=none"
+    },
+    {
+      "id": 18,
+      "ac": "AC3",
+      "area": "regression",
+      "title": "flutter analyze reports no issues",
+      "passed": true,
+      "detail": "exit=0, last line: No issues found! (ran in 3.2s)"
+    },
+    {
+      "id": 19,
+      "ac": "AC3/AC4",
+      "area": "r8",
+      "title": "R8-processed Gson session keeps driverId/shift/vehicle",
+      "passed": false,
+      "detail": "harness run failed: . 5 more\nCaused by: java.lang.UnsupportedOperationException: Abstract class can't be instantiated! Class name: a.a\n\tat com.google.gson.internal.UnsafeAllocator.assertInstantiable(UnsafeAllocator.java:120)\n\tat com.google.gson.internal.UnsafeAllocator$1.newInstance(UnsafeAllocator.java:49)\n\tat com.google.gson.internal.ConstructorConstructor$14.construct(ConstructorConstructor.java:225)\n\t... 11 more\n"
+    },
+    {
+      "id": 20,
+      "ac": "AC4",
+      "area": "r8",
+      "title": "release build really runs R8 (mapping shows obfuscation)",
+      "passed": true,
+      "detail": "stagingRelease: renamed=1147, identity=113; prodRelease: renamed=1147, identity=113"
+    }
+  ]
+}
